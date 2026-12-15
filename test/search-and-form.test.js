@@ -58,3 +58,15 @@ test("fillDescription switches to HTML mode and fills the textarea", async () =>
 test("fillDescription reports failure when there is no editor", async () => {
   assert.equal(await BC.fillDescription(htmlDoc("<div>nothing</div>"), "<p>x</p>"), false);
 });
+
+test("December 2026 su-item-card layout: finds cards, skips placeholder, reads title and price", () => {
+  const items = BC.findResultItems(fixture("search-2026-12.html", "https://www.ebay.com/sch/i.html?LH_Sold=1"));
+  assert.deepEqual(
+    items.map((i) => [i.itemId, i.url]),
+    [["137994269583", "https://www.ebay.com/itm/137994269583"]]
+  );
+  const s = BC.summarizeResult(items[0]);
+  assert.equal(s.title, "Topps Now 2026 LeBron James Philadelphia 76ers #10-26-25 Base Set");
+  assert.equal(s.price, "$3.89");
+  assert.match(s.image, /^https:\/\/i\.ebayimg\.com\//);
+});
