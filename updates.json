@@ -31,6 +31,16 @@
               "strict_min_version": "142.0"
             }
           }
+        },
+        {
+          "version": "0.5.1",
+          "update_link": "https://github.com/codyparham94/baycopier/releases/download/v0.5.1/baycopier-v0.5.1.xpi",
+          "update_hash": "sha256:4535ef33cf7440d05eb2fb1125fbc9599cab2eae180a272f1de91208606bfec3",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
         }
       ]
     }
